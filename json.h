@@ -28,8 +28,15 @@
  * SUCH DAMAGE.
  */
 
-#ifndef _JSON_H
+#ifndef JSON_PARSER_JSON_H
+#define JSON_PARSER_JSON_H
+
+#ifndef JSON_NO_DEPRECATED
+/* compatiblity with v1.1.1 and older, to be removed in v2.0.0 */
 #define _JSON_H
+#define _json_value json_value
+#define _json_object_entry json_object_entry
+#endif
 
 #ifndef json_char
    #define json_char char
@@ -62,7 +69,7 @@
 
 #endif
 
-typedef struct
+typedef struct json_settings
 {
    unsigned long max_memory;  /* should be size_t, but would modify the API */
    int settings;
@@ -81,7 +88,7 @@ typedef struct
 
 #define json_enable_comments  0x01
 
-typedef enum
+typedef enum json_type
 {
    json_none,
    json_object,
@@ -94,20 +101,20 @@ typedef enum
 
 } json_type;
 
-extern const struct _json_value json_value_none;
+extern const struct json_value json_value_none;
 
-typedef struct _json_object_entry
+typedef struct json_object_entry
 {
     json_char * name;
     unsigned int name_length;
 
-    struct _json_value * value;
+    struct json_value * value;
 
 } json_object_entry;
 
-typedef struct _json_value
+typedef struct json_value
 {
-   struct _json_value * parent;
+   struct json_value * parent;
 
    json_type type;
 
@@ -144,13 +151,13 @@ typedef struct _json_value
       struct
       {
          unsigned int length;
-         struct _json_value ** values;
+         struct json_value ** values;
 
          #if defined(__cplusplus)
-         _json_value ** begin () const
+         json_value ** begin () const
          {  return values;
          }
-         _json_value ** end () const
+         json_value ** end () const
          {  return values + length;
          }
          #endif
@@ -161,7 +168,7 @@ typedef struct _json_value
 
    union
    {
-      struct _json_value * next_alloc;
+      struct json_value * next_alloc;
       void * object_mem;
 
    } _reserved;
@@ -181,11 +188,11 @@ typedef struct _json_value
 
       public:
 
-         inline _json_value ()
-         {  memset (this, 0, sizeof (_json_value));
+         inline json_value ()
+         {  memset (this, 0, sizeof (json_value));
          }
 
-         inline const struct _json_value &operator [] (int index) const
+         inline const struct json_value &operator [] (int index) const
          {
             if (type != json_array || index < 0
                      || ((unsigned int) index) >= u.array.length)
@@ -196,7 +203,7 @@ typedef struct _json_value
             return *u.array.values [index];
          }
 
-         inline const struct _json_value &operator [] (const char * index) const
+         inline const struct json_value &operator [] (const char * index) const
          {
             if (type != json_object)
                return json_value_none;

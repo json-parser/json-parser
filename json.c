@@ -101,7 +101,7 @@ typedef char json_size_t_static_assert[(JSON_SIZE_MAX >= UINT_MAX) ? 1 : -1]; /*
 
 typedef unsigned int json_uchar;
 
-const struct _json_value json_value_none;
+const struct json_value json_value_none;
 
 static unsigned char hex_value (json_char c)
 {

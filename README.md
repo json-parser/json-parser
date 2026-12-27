@@ -49,7 +49,6 @@ Stores the source location (line and column number) inside each `json_value`.
 
 This is useful for application-level error reporting.
 
-
 ### `json_int_t`
 By default, `json_int_t` is defined as `long` under C89 and `int_fast64_t` otherwise. For MSVC it is defined as `__int64` regardless of language standard support.
 
@@ -61,6 +60,9 @@ Example usage:
 * `"-Djson_int_t=long long"`
 * `-Djson_int_t=__int128`
 
+### `JSON_NO_DEPRECATED`
+Removes old stuff that only exists for compatiblity with code written for older versions.
+Everything guarded by this will be fully removed in v2.0.0.
 
 Runtime Options
 ---------------
@@ -88,6 +90,10 @@ Changes in version 1.2.0
 
 This version is in development and not yet released.
 Check the git tags for officially released versions.
+
+* Renamed some identifiers and macros to silence `-Wreserved-identifier` when `JSON_NO_DEPRECATED` is defined
+  ([#176](https://github.com/json-parser/json-parser/issues/176),
+   [#188](https://github.com/json-parser/json-parser/pull/188))
 
 Changes in version 1.1.1
 ------------------------

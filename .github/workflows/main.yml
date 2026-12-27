@@ -23,7 +23,9 @@ jobs:
       - run:              c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -shared                        json.c -lm -o json-gcc-c89
         if: (!contains(matrix.os, 'mac'))
       - run: clang   -std=c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE                     -shared                        json.c -lm -o json-clang-c89-notrack
+      - run: clang   -std=c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE                     -shared                        json.c -lm -o json-clang-c89-notrack-nd -DJSON_NO_DEPRECATED
       - run: clang   -std=c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -shared                        json.c -lm -o json-clang-c89
+      - run: clang   -std=c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -shared                        json.c -lm -o json-clang-c89-nd -DJSON_NO_DEPRECATED
       - run: gcc     -std=c99       -Wall -Wpedantic -Werror -pedantic -pedantic-errors                                    -shared                        json.c -lm -o json-gcc-c99
       - run: clang   -std=c99       -Wall -Wpedantic -Werror -pedantic -pedantic-errors                                    -shared                        json.c -lm -o json-clang-c99
       - run: gcc     -std=c99       -Wall -Wpedantic -Werror -pedantic -pedantic-errors                -DJSON_TRACK_SOURCE -shared                        json.c -lm -o json-gcc-c99
@@ -38,6 +40,7 @@ jobs:
       - run: clang   -std=c17       -Wall -Wpedantic -Werror -pedantic -pedantic-errors                -DJSON_TRACK_SOURCE -shared                        json.c -lm -o json-clang-c17-unused -Werror=unused-parameter
       - run: gcc     -std=c2x       -Wall -Wpedantic -Werror -pedantic -pedantic-errors                -DJSON_TRACK_SOURCE -shared                        json.c -lm -o json-gcc-c23
       - run: clang   -std=c23       -Wall -Wpedantic -Werror -pedantic -pedantic-errors                -DJSON_TRACK_SOURCE -shared                        json.c -lm -o json-clang-c23
+      - run: clang   -std=c23       -Wall -Wpedantic -Werror -pedantic -pedantic-errors                -DJSON_TRACK_SOURCE -shared                        json.c -lm -o json-clang-c23w  -DJSON_NO_DEPRECATED -Werror=reserved-identifier
       - run: gcc     -std=gnu2x     -Wall -Wpedantic -Werror -pedantic -pedantic-errors                -DJSON_TRACK_SOURCE -shared                        json.c -lm -o json-gcc-gnu23
       - run: clang   -std=gnu23     -Wall -Wpedantic -Werror -pedantic -pedantic-errors                -DJSON_TRACK_SOURCE -shared                        json.c -lm -o json-clang-gnu23
       - run: g++     -std=c++98     -Wall -Wpedantic -Werror -pedantic -pedantic-errors                -DJSON_TRACK_SOURCE -shared -fPIC -x           c++ json.c -lm -o json-gcc-cpp98         -Wno-deprecated-declarations
@@ -54,6 +57,7 @@ jobs:
       - run: clang++ -std=c++23     -Wall -Wpedantic -Werror -pedantic -pedantic-errors                -DJSON_TRACK_SOURCE -shared -fPIC -x           c++ json.c -lm -o json-clang-cpp23       -Wno-deprecated-declarations
       - run: g++     -std=c++2b     -Wall -Wpedantic -Werror -pedantic -pedantic-errors                -DJSON_TRACK_SOURCE -shared -fPIC -x           c++ json.c -lm -o json-gcc-cpp26         -Wno-deprecated-declarations
       - run: clang++ -std=c++26     -Wall -Wpedantic -Werror -pedantic -pedantic-errors                -DJSON_TRACK_SOURCE -shared -fPIC -x           c++ json.c -lm -o json-clang-cpp26       -Wno-deprecated-declarations
+      - run: clang++ -std=c++26     -Wall -Wpedantic -Werror -pedantic -pedantic-errors                -DJSON_TRACK_SOURCE -shared -fPIC -x           c++ json.c -lm -o json-clang-cpp26w      -Wno-deprecated-declarations -DJSON_NO_DEPRECATED -Werror=reserved-identifier
       - run: g++     -std=gnu++2b   -Wall -Wpedantic -Werror -pedantic -pedantic-errors                -DJSON_TRACK_SOURCE -shared -fPIC -x           c++ json.c -lm -o json-gcc-gnupp26       -Wno-deprecated-declarations
       - run: clang++ -std=gnu++26   -Wall -Wpedantic -Werror -pedantic -pedantic-errors                -DJSON_TRACK_SOURCE -shared -fPIC -x           c++ json.c -lm -o json-clang-gnupp26     -Wno-deprecated-declarations
       - run: clang++ -std=c++2c     -Wall -Wpedantic -Werror -pedantic -pedantic-errors                -DJSON_TRACK_SOURCE -shared -fPIC -x           c++ json.c -lm -o json-clang-cpp2c       -Wno-deprecated-declarations
@@ -142,6 +146,7 @@ jobs:
       - run: clang-cl /permissive- /c                               /volatile:iso /utf-8 /std:c11                       /Wall /DJSON_TRACK_SOURCE /LD     json.c
       - run:       cl /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8 /std:c17                       /Wall /DJSON_TRACK_SOURCE /LD     json.c
       - run: clang-cl /permissive- /c                               /volatile:iso /utf-8 /std:c17                       /Wall /DJSON_TRACK_SOURCE /LD     json.c
+      - run: clang-cl /permissive- /c                               /volatile:iso /utf-8 /std:c17                       /Wall /DJSON_TRACK_SOURCE /LD     json.c /DJSON_NO_DEPRECATED -Werror=reserved-identifier
       - run:       cl /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8 /std:c++14     /Zc:__cplusplus /Wall /DJSON_TRACK_SOURCE /LD /Tp json.c
       - run: clang-cl /permissive- /c                               /volatile:iso /utf-8 /std:c++14     /Zc:__cplusplus /Wall /DJSON_TRACK_SOURCE /LD /Tp json.c
       - run:       cl /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8 /std:c++17     /Zc:__cplusplus /Wall /DJSON_TRACK_SOURCE /LD /Tp json.c
@@ -150,6 +155,7 @@ jobs:
       - run: clang-cl /permissive- /c                               /volatile:iso /utf-8 /std:c++20     /Zc:__cplusplus /Wall /DJSON_TRACK_SOURCE /LD /Tp json.c
       - run:       cl /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8 /std:c++latest /Zc:__cplusplus /Wall /DJSON_TRACK_SOURCE /LD /Tp json.c
       - run: clang-cl /permissive- /c                               /volatile:iso /utf-8 /std:c++latest /Zc:__cplusplus /Wall /DJSON_TRACK_SOURCE /LD /Tp json.c
+      - run: clang-cl /permissive- /c                               /volatile:iso /utf-8 /std:c++latest /Zc:__cplusplus /Wall /DJSON_TRACK_SOURCE /LD /Tp json.c /DJSON_NO_DEPRECATED -Werror=reserved-identifier
 
       - name: Build ARM64X DLL
         if: matrix.targarch == 'arm64'

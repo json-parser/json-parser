@@ -3,7 +3,7 @@ sys.path.append('..')
 
 import jsonparser
 
-with open('test.json', 'r').read() as data:
+with open('test.json').read() as data:
     try:
         output = jsonparser.decode(data)
         print(output)

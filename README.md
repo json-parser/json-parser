@@ -83,6 +83,12 @@ The `user_data` pointer will be forwarded from `json_settings` to allow applicat
 context to be passed.
 
 
+Changes in version 1.2.0
+------------------------
+
+This version is in development and not yet released.
+Check the git tags for officially released versions.
+
 Changes in version 1.1.1
 ------------------------
 

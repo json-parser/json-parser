@@ -1,8 +1,8 @@
 
 AC_PREREQ([2.49])
 
-AC_INIT([libjsonparser], [1.1.1], [])
-VERSION_MAJOR="1.1"
+AC_INIT([libjsonparser], [1.2.0], [])
+VERSION_MAJOR="1.2"
 
 AC_PROG_CC
 AC_CHECK_TOOL(AR, ar, :)

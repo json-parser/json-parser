@@ -8,4 +8,4 @@ with open('test.json').read() as data:
         output = jsonparser.decode(data)
         print(output)
     except jsonparser.JSONException as e:
-        print('Error -> %s' % e)
+        print(f'Error -> {e}')

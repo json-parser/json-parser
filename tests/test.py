@@ -11,8 +11,8 @@ failed = "\033[91mFailed\033[0m"
 
 # Strict JSON tests
 #
-for i, test in enumerate(
-        map(lambda file: open(file).read(), sorted(glob.glob('valid*.json')))):
+for i, test in enumerate(open(file).read()
+                         for file in sorted(glob.glob('valid*.json'))):
 
     try:
         jsonparser.decode(test)
@@ -36,8 +36,8 @@ for i, test in enumerate(
     else:
         print('valid/%d: %s' % (i, passed))
 
-for i, test in enumerate(map(lambda file: open(file).read(),
-                             sorted(glob.glob('invalid*.json')))):
+for i, test in enumerate(open(file).read()
+                         for file in sorted(glob.glob('invalid*.json'))):
 
     try:
         jsonparser.decode(test)
@@ -51,8 +51,8 @@ for i, test in enumerate(map(lambda file: open(file).read(),
 
 # Extension tests
 #
-for i, test in enumerate(map(lambda file: open(file).read(),
-                         sorted(glob.glob('ext-valid*.json')))):
+for i, test in enumerate(open(file).read()
+                         for file in sorted(glob.glob('ext-valid*.json'))):
 
     try:
         decoded = jsonparser.decode(test)
@@ -61,8 +61,8 @@ for i, test in enumerate(map(lambda file: open(file).read(),
         print('ext-valid/%d: Failed with error: %s' % (i, error))
         continue
 
-for i, test in enumerate(map(lambda file: open(file).read(),
-                         sorted(glob.glob('ext-invalid*.json')))):
+for i, test in enumerate(open(file).read()
+                         for file in sorted(glob.glob('ext-invalid*.json'))):
 
     try:
         jsonparser.decode(test)

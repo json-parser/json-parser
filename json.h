@@ -32,10 +32,10 @@
 #define JSON_PARSER_JSON_H
 
 #ifndef JSON_NO_DEPRECATED
-/* compatiblity with v1.1.1 and older, to be removed in v2.0.0 */
-#define _JSON_H
-#define _json_value json_value
-#define _json_object_entry json_object_entry
+   /* compatiblity with v1.1.1 and older, to be removed in v2.0.0 */
+   #define _JSON_H
+   #define _json_value json_value
+   #define _json_object_entry json_object_entry
 #endif
 
 #ifndef json_char

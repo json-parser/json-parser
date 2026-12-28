@@ -64,6 +64,15 @@ Example usage:
 Removes old stuff that only exists for compatiblity with code written for older versions.
 Everything guarded by this will be fully removed in v2.0.0.
 
+### `JSON_EXPORT`
+Used for DLL linkage on Windows and similar systems, defaults to nothing/empty.
+For example, [MSVC uses `__declspec(dllexport)` and `__declspec(dllimport)`](https://learn.microsoft.com/en-us/cpp/cpp/dllexport-dllimport?view=msvc-170):
+When building a DLL/EXE that should export this library's APIs, define as `__declspec(dllexport)`;
+When building a DLL/EXE that should import this library's APIs, define as `__declspec(dllimport)`.
+When building a static library, typical usage is to leave defined as nothing/empty, but it depends on your dependency graph setup.
+For other compilers that target Windows, check their documentation for equivalent incantations.
+It may also be possible to use `JSON_EXPORT` to control symbol visibility on unix-like systems.
+
 Runtime Options
 ---------------
 ```c
@@ -94,6 +103,9 @@ Check the git tags for officially released versions.
 * Renamed some identifiers and macros to silence `-Wreserved-identifier` when `JSON_NO_DEPRECATED` is defined
   ([#176](https://github.com/json-parser/json-parser/issues/176),
    [#188](https://github.com/json-parser/json-parser/pull/188))
+
+* Added support for Windows DLL linkage via `JSON_EXPORT`
+  ([#192](https://github.com/json-parser/json-parser/issues/192))
 
 * Reduced compiler warnings
   ([#173](https://github.com/json-parser/json-parser/issues/173))

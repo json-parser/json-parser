@@ -157,11 +157,16 @@ jobs:
       - run: clang-cl /permissive- /c                               /volatile:iso /utf-8 /std:c++latest /Zc:__cplusplus /Wall /DJSON_TRACK_SOURCE /LD /Tp json.c
       - run: clang-cl /permissive- /c                               /volatile:iso /utf-8 /std:c++latest /Zc:__cplusplus /Wall /DJSON_TRACK_SOURCE /LD /Tp json.c /DJSON_NO_DEPRECATED -Werror=reserved-identifier
 
+      - name: Build DLL and test that uses it
+        run: |
+          cl          /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8                                      /DJSON_TRACK_SOURCE /LD     json.c /Fetests\                                        /D "JSON_EXPORT=__declspec(dllexport)"
+          cl          /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8                                      /DJSON_TRACK_SOURCE /I . /MT tests\test.c tests\json.lib /Fetests\json-test-dll.exe /D "JSON_EXPORT=__declspec(dllimport)"
+
       - name: Build ARM64X DLL
         if: matrix.targarch == 'arm64'
         run: |
-          cl /c       /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8                                      /DJSON_TRACK_SOURCE         json.c /Fojson-arm64.obj
-          cl /c       /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8                                      /DJSON_TRACK_SOURCE         json.c /Fojson-arm64ec.obj /arm64EC
+          cl /c       /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8                                       /DJSON_TRACK_SOURCE         json.c /Fojson-arm64.obj            /D "JSON_EXPORT=__declspec(dllexport)"
+          cl /c       /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8                                       /DJSON_TRACK_SOURCE         json.c /Fojson-arm64ec.obj /arm64EC /D "JSON_EXPORT=__declspec(dllexport)"
           link /DLL /MACHINE:ARM64X json-arm64ec.obj json-arm64.obj /out:json-arm64x.dll
 
       - if: matrix.targarch == 'arm64'
@@ -180,6 +185,10 @@ jobs:
       - if: matrix.hostarch == 'arm64' || !contains(matrix.targarch, 'arm')
         working-directory: ./tests
         run: ./json-test.exe
+
+      - if: matrix.hostarch == 'arm64' || !contains(matrix.targarch, 'arm')
+        working-directory: ./tests
+        run: ./json-test-dll.exe
 
       - if: matrix.hostarch == 'arm64' || !contains(matrix.targarch, 'arm')
         working-directory: ./tests

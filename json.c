@@ -101,6 +101,7 @@ typedef char json_size_t_static_assert[(JSON_SIZE_MAX >= UINT_MAX) ? 1 : -1]; /*
 
 typedef unsigned int json_uchar;
 
+JSON_EXPORT
 const struct json_value json_value_none
    #ifdef JSON_NO_DEPRECATED
       = {0}

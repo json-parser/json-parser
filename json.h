@@ -85,6 +85,10 @@
    #endif
 #endif
 
+#ifndef JSON_EXPORT
+   #define JSON_EXPORT
+#endif
+
 typedef struct json_settings
 {
    unsigned long max_memory;  /* should be size_t, but would modify the API */
@@ -118,6 +122,7 @@ typedef enum json_type
 
 } json_type;
 
+JSON_EXPORT
 extern const struct json_value json_value_none;
 
 typedef struct json_object_entry
@@ -269,21 +274,25 @@ typedef struct json_value
 
 } json_value;
 
+JSON_EXPORT
 json_value * json_parse (const json_char * json,
                          size_t length) JSON_NOEXCEPT;
 
 #define json_error_max 128
+JSON_EXPORT
 json_value * json_parse_ex (json_settings * settings,
                             const json_char * json,
                             size_t length,
                             char * error) JSON_NOEXCEPT;
 
+JSON_EXPORT
 void json_value_free (json_value *) JSON_NOEXCEPT;
 
 
 /* Not usually necessary, unless you used a custom mem_alloc and now want to
  * use a custom mem_free.
  */
+JSON_EXPORT
 void json_value_free_ex (json_settings * settings,
                          json_value *) JSON_NOEXCEPT;
 

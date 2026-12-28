@@ -69,16 +69,33 @@
 
 #endif
 
+#ifndef JSON_NOEXCEPT
+   #if defined(__cplusplus) && (__cplusplus >= 201103L || (defined(_MSC_VER) && _MSVC_LANG >= 201103L))
+      #define JSON_NOEXCEPT noexcept
+   #else
+      #define JSON_NOEXCEPT
+   #endif
+#endif
+
+#ifndef JSON_NOEXCEPT_USER
+   #if defined(JSON_NO_DEPRECATED) && defined(__cplusplus) && (__cplusplus >= 201103L || (defined(_MSC_VER) && _MSVC_LANG >= 201103L))
+      #define JSON_NOEXCEPT_USER noexcept
+   #else
+      #define JSON_NOEXCEPT_USER
+   #endif
+#endif
+
 typedef struct json_settings
 {
    unsigned long max_memory;  /* should be size_t, but would modify the API */
    int settings;
 
    /* Custom allocator support (leave null to use malloc/free)
+    * C++: implementations must be nothrow and marked noexcept if possible.
     */
 
-   void * (* mem_alloc) (size_t, int zero, void * user_data);
-   void (* mem_free) (void *, void * user_data);
+   void * (* mem_alloc) (size_t, int zero, void * user_data) JSON_NOEXCEPT_USER;
+   void (* mem_free) (void *, void * user_data) JSON_NOEXCEPT_USER;
 
    void * user_data;  /* will be passed to mem_alloc and mem_free */
 
@@ -90,7 +107,7 @@ typedef struct json_settings
 
 typedef enum json_type
 {
-   json_none,
+   json_none, /* only used by the C++ operator sugar */
    json_object,
    json_array,
    json_integer,
@@ -138,10 +155,10 @@ typedef struct json_value
          json_object_entry * values;
 
          #if defined(__cplusplus)
-         json_object_entry * begin () const
+         json_object_entry * begin () const JSON_NOEXCEPT
          {  return values;
          }
-         json_object_entry * end () const
+         json_object_entry * end () const JSON_NOEXCEPT
          {  return values + length;
          }
          #endif
@@ -154,10 +171,10 @@ typedef struct json_value
          struct json_value ** values;
 
          #if defined(__cplusplus)
-         json_value ** begin () const
+         json_value ** begin () const JSON_NOEXCEPT
          {  return values;
          }
-         json_value ** end () const
+         json_value ** end () const JSON_NOEXCEPT
          {  return values + length;
          }
          #endif
@@ -188,12 +205,12 @@ typedef struct json_value
 
       #ifndef JSON_NO_DEPRECATED
          /* compatiblity with v1.1.1 and older, to be removed in v2.0.0 */
-         inline json_value ()
+         inline json_value () JSON_NOEXCEPT
          {  memset (this, 0, sizeof (json_value));
          }
       #endif
 
-         inline const struct json_value &operator [] (int index) const
+         inline const struct json_value &operator [] (int index) const JSON_NOEXCEPT
          {
             if (type != json_array || index < 0
                      || (static_cast <unsigned int> (index) ) >= u.array.length)
@@ -204,7 +221,7 @@ typedef struct json_value
             return *u.array.values [index];
          }
 
-         inline const struct json_value &operator [] (const char * index) const
+         inline const struct json_value &operator [] (const char * index) const JSON_NOEXCEPT
          {
             if (type != json_object)
                return json_value_none;
@@ -216,11 +233,11 @@ typedef struct json_value
             return json_value_none;
          }
 
-         inline operator const char * () const
+         inline operator const char * () const JSON_NOEXCEPT
          {  return (type == json_string) ? u.string.ptr : "";
          }
 
-         inline operator json_int_t () const
+         inline operator json_int_t () const JSON_NOEXCEPT
          {
             if (type == json_integer)
                return u.integer;
@@ -230,7 +247,7 @@ typedef struct json_value
             return 0;
          }
 
-         inline operator bool () const
+         inline operator bool () const JSON_NOEXCEPT
          {
             if (type != json_boolean)
                return false;
@@ -238,7 +255,7 @@ typedef struct json_value
             return u.boolean != 0;
          }
 
-         inline operator double () const
+         inline operator double () const JSON_NOEXCEPT
          {
             if (type == json_double)
                return u.dbl;
@@ -253,22 +270,22 @@ typedef struct json_value
 } json_value;
 
 json_value * json_parse (const json_char * json,
-                         size_t length);
+                         size_t length) JSON_NOEXCEPT;
 
 #define json_error_max 128
 json_value * json_parse_ex (json_settings * settings,
                             const json_char * json,
                             size_t length,
-                            char * error);
+                            char * error) JSON_NOEXCEPT;
 
-void json_value_free (json_value *);
+void json_value_free (json_value *) JSON_NOEXCEPT;
 
 
 /* Not usually necessary, unless you used a custom mem_alloc and now want to
  * use a custom mem_free.
  */
 void json_value_free_ex (json_settings * settings,
-                         json_value *);
+                         json_value *) JSON_NOEXCEPT;
 
 
 #ifdef __cplusplus

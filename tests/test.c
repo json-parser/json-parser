@@ -30,7 +30,7 @@ struct file_content_result
    enum json_test_result error;
 };
 
-static struct file_content_result get_file_content(const char * filename_buffer)
+static struct file_content_result get_file_content(const char * filename_buffer) JSON_NOEXCEPT
 {
    FILE * input_json;
    int seek_end_result;
@@ -100,7 +100,7 @@ static struct file_content_result get_file_content(const char * filename_buffer)
    return ret;
 }
 
-static enum json_test_result json_test(struct file_content_result file_content, json_settings * settings, char * error_buffer)
+static enum json_test_result json_test(struct file_content_result file_content, json_settings * settings, char * error_buffer) JSON_NOEXCEPT
 {
    json_value * parsed_json = json_parse_ex(settings, file_content.content, file_content.content_size, error_buffer);
    if(parsed_json == NULL)
@@ -118,7 +118,7 @@ static enum json_test_result json_test(struct file_content_result file_content, 
    return json_test_parsed;
 }
 
-static void * noisy_alloc(size_t count, int zero, void * user_data)
+static void * noisy_alloc(size_t count, int zero, void * user_data) JSON_NOEXCEPT
 {
    void * ret;
    (void)user_data; /* silence unused param warning */
@@ -139,7 +139,7 @@ static void * noisy_alloc(size_t count, int zero, void * user_data)
    #endif
    return ret;
 }
-static void noisy_free(void * ptr, void * user_data)
+static void noisy_free(void * ptr, void * user_data) JSON_NOEXCEPT
 {
    (void)user_data; /* silence unused param warning */
    #ifdef JSON_TEST_NOISY
@@ -157,7 +157,7 @@ struct arena_user_data
    size_t next;
    char sentinel;
 };
-static void * arena_alloc(size_t count, int zero, void * user_data)
+static void * arena_alloc(size_t count, int zero, void * user_data) JSON_NOEXCEPT
 {
    struct arena_user_data * arena = (struct arena_user_data *)user_data;
    char * ret = NULL;
@@ -193,7 +193,7 @@ static void * arena_alloc(size_t count, int zero, void * user_data)
    arena->next += count;
    return ret;
 }
-static void arena_free(void * ptr, void * user_data)
+static void arena_free(void * ptr, void * user_data) JSON_NOEXCEPT
 {
    struct arena_user_data * arena = (struct arena_user_data *)user_data;
    json_uintptr_t start = (json_uintptr_t)arena->start;
@@ -225,7 +225,7 @@ static void arena_free(void * ptr, void * user_data)
 }
 static char large_arena[1024UL*1024UL];
 
-static int json_verify(const char * filename_format, unsigned highest_file_num, int extensions, int expect_failure)
+static int json_verify(const char * filename_format, unsigned highest_file_num, int extensions, int expect_failure) JSON_NOEXCEPT
 {
    int result = 0;
    unsigned test_num;
@@ -330,7 +330,7 @@ static int json_verify(const char * filename_format, unsigned highest_file_num, 
    return result;
 }
 
-static int json_compare_string(const char * input_json, size_t input_json_len, const char * expected, size_t expected_len)
+static int json_compare_string(const char * input_json, size_t input_json_len, const char * expected, size_t expected_len) JSON_NOEXCEPT
 {
    int ret = 2;
    json_value * parsed_json = json_parse(input_json, input_json_len);

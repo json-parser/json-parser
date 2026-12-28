@@ -107,7 +107,7 @@ const struct json_value json_value_none
    #endif
    ;
 
-static unsigned char hex_value (json_char c)
+static unsigned char hex_value (json_char c) JSON_NOEXCEPT
 {
    if (isdigit((unsigned char)c))
       return (unsigned char) (c - '0');
@@ -123,7 +123,7 @@ static unsigned char hex_value (json_char c)
    }
 }
 
-static int would_overflow (json_int_t value, json_char b)
+static int would_overflow (json_int_t value, json_char b) JSON_NOEXCEPT
 {
    return ((JSON_INT_MAX - (b - '0')) / 10 ) < value;
 }
@@ -140,19 +140,19 @@ typedef struct
 
 } json_state;
 
-static void * default_alloc (size_t size, int zero, void * user_data)
+static void * default_alloc (size_t size, int zero, void * user_data) JSON_NOEXCEPT
 {
    (void)user_data; /* ignore unused-parameter warn */
    return zero ? calloc (1, size) : malloc (size);
 }
 
-static void default_free (void * ptr, void * user_data)
+static void default_free (void * ptr, void * user_data) JSON_NOEXCEPT
 {
    (void)user_data; /* ignore unused-parameter warn */
    free (ptr);
 }
 
-static void * json_alloc (json_state * state, size_t size, int zero)
+static void * json_alloc (json_state * state, size_t size, int zero) JSON_NOEXCEPT
 {
    if ((ULONG_MAX - 8 - state->used_memory) < size)
       return 0;
@@ -168,7 +168,7 @@ static void * json_alloc (json_state * state, size_t size, int zero)
 
 static int new_value (json_state * state,
                       json_value ** top, json_value ** root, json_value ** alloc,
-                      json_type type)
+                      json_type type) JSON_NOEXCEPT
 {
    json_value * value;
    size_t values_size;
@@ -337,7 +337,7 @@ static const long
 json_value * json_parse_ex (json_settings * settings,
                             const json_char * json,
                             size_t length,
-                            char * error_buf)
+                            char * error_buf) JSON_NOEXCEPT
 {
    char error [json_error_max];
    const json_char * end;
@@ -1126,13 +1126,13 @@ e_failed:
    return 0;
 }
 
-json_value * json_parse (const json_char * json, size_t length)
+json_value * json_parse (const json_char * json, size_t length) JSON_NOEXCEPT
 {
    json_settings settings = { 0 };
    return json_parse_ex (&settings, json, length, 0);
 }
 
-void json_value_free_ex (json_settings * settings, json_value * value)
+void json_value_free_ex (json_settings * settings, json_value * value) JSON_NOEXCEPT
 {
    json_value * cur_value;
 
@@ -1182,7 +1182,7 @@ void json_value_free_ex (json_settings * settings, json_value * value)
    }
 }
 
-void json_value_free (json_value * value)
+void json_value_free (json_value * value) JSON_NOEXCEPT
 {
    json_settings settings = { 0 };
    settings.mem_free = default_free;

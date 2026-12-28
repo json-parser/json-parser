@@ -22,13 +22,20 @@ API
 json_value * json_parse (const json_char * json,
                          size_t length);
 
-json_value * json_parse_ex (json_settings * settings,
+json_value * json_parse_ex (const json_settings *,
                             const json_char * json,
                             size_t length,
                             char * error);
 
 void json_value_free (json_value *);
+
+void json_value_free_ex (const json_settings *,
+                         json_value *);
 ```
+
+Custom allocators may be specified in `json_settings`, and the non-`_ex` functions leave them unspecified, where `malloc`/`free` are used by default.
+The `error` parameter of `json_parse_ex` is required and must point to a buffer with size `json_error_max`.
+
 The `type` field of `json_value` is one of:
 
 * `json_object` (see `u.object.length`, `u.object.values[x].name`, `u.object.values[x].value`)
@@ -39,6 +46,9 @@ The `type` field of `json_value` is one of:
 * `json_boolean` (see `u.boolean`)
 * `json_null`
 
+Generally, `json_value` instances are intended to be read-only.
+If you make modifications, `json_value_free*` might not know how to properly clean things up anymore.
+If you're using json-builder, it reserves extra memory after each `json_value` and has its own function for freeing that properly handles the modifications it makes.
 
 Compile-Time Options
 --------------------
@@ -113,6 +123,9 @@ Check the git tags for officially released versions.
 
 * The C++ operator sugar is now marked `noexcept` and no longer uses `strcmp`.
   ([#152](https://github.com/json-parser/json-parser/issues/152))
+
+* Added `view_array` and `view_object` C++ helpers that automatically type-check and simplify for-loops.
+  ([#14](https://github.com/json-parser/json-parser/issues/14))
 
 * Added support for Windows DLL linkage via `JSON_EXPORT`
   ([#192](https://github.com/json-parser/json-parser/issues/192))

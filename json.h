@@ -136,6 +136,13 @@ typedef enum json_type
 JSON_EXPORT
 extern const struct json_value json_value_none;
 
+typedef struct json_string_span
+{
+   unsigned int length;
+   json_char * ptr; /* null terminated, embedded nulls supported */
+
+} json_string_span;
+
 typedef struct json_object_entry
 {
     json_char * name; /* null terminated, embedded nulls supported */
@@ -145,59 +152,55 @@ typedef struct json_object_entry
 
 } json_object_entry;
 
+typedef struct json_object_entry_span
+{
+   unsigned int length; /* if 0, values == NULL */
+   json_object_entry * values;
+
+   #if defined(__cplusplus)
+   json_object_entry * begin () const JSON_NOEXCEPT
+   {  return values;
+   }
+   json_object_entry * end () const JSON_NOEXCEPT
+   {  return values + length;
+   }
+   #endif
+
+} json_object_entry_span;
+
+typedef struct json_array_entry_span
+{
+   unsigned int length; /* if 0, values == NULL */
+   struct json_value ** values; /* elements never null (values[n] != NULL) */
+
+   #if defined(__cplusplus)
+   json_value ** begin () const JSON_NOEXCEPT
+   {  return values;
+   }
+   json_value ** end () const JSON_NOEXCEPT
+   {  return values + length;
+   }
+   #endif
+
+} json_array_entry_span;
+
+typedef union json_type_union
+{
+   int boolean;
+   json_int_t integer;
+   double dbl;
+   json_string_span string;
+   json_object_entry_span object;
+   json_array_entry_span array;
+
+} json_type_union;
+
 typedef struct json_value
 {
    struct json_value * parent;
 
    json_type type;
-
-   union
-   {
-      int boolean;
-      json_int_t integer;
-      double dbl;
-
-      struct
-      {
-         unsigned int length;
-         json_char * ptr; /* null terminated, embedded nulls supported */
-
-      } string;
-
-      struct
-      {
-         unsigned int length;
-
-         json_object_entry * values;
-
-         #if defined(__cplusplus)
-         json_object_entry * begin () const JSON_NOEXCEPT
-         {  return values;
-         }
-         json_object_entry * end () const JSON_NOEXCEPT
-         {  return values + length;
-         }
-         #endif
-
-      } object;
-
-      struct
-      {
-         unsigned int length;
-         struct json_value ** values;
-
-         #if defined(__cplusplus)
-         json_value ** begin () const JSON_NOEXCEPT
-         {  return values;
-         }
-         json_value ** end () const JSON_NOEXCEPT
-         {  return values + length;
-         }
-         #endif
-
-      } array;
-
-   } u;
+   json_type_union u;
 
    union
    {
@@ -221,12 +224,12 @@ typedef struct json_value
 
       #ifndef JSON_NO_DEPRECATED
          /* compatiblity with v1.1.1 and older, to be removed in v2.0.0 */
-         inline json_value () JSON_NOEXCEPT
+         json_value () JSON_NOEXCEPT
          {  memset (this, 0, sizeof (json_value));
          }
       #endif
 
-         inline const struct json_value &operator [] (int index) const JSON_NOEXCEPT
+         const struct json_value &operator [] (int index) const JSON_NOEXCEPT
          {
             if (type != json_array || index < 0
                      || (static_cast <unsigned int> (index) ) >= u.array.length)
@@ -236,8 +239,17 @@ typedef struct json_value
 
             return *u.array.values [index];
          }
+         json_array_entry_span view_array() const JSON_NOEXCEPT
+         {
+            if (type != json_array)
+            {  json_array_entry_span ret = {};
+               return ret;
+            }
 
-         inline const struct json_value &operator [] (const json_char * index) const JSON_NOEXCEPT
+            return u.array;
+         }
+
+         const struct json_value &operator [] (const json_char * index) const JSON_NOEXCEPT
          {
             if (type != json_object)
                return json_value_none;
@@ -265,12 +277,21 @@ typedef struct json_value
 
             return json_value_none;
          }
+         json_object_entry_span view_object() const JSON_NOEXCEPT
+         {
+            if (type != json_object)
+            {  json_object_entry_span ret = {};
+               return ret;
+            }
 
-         inline operator const json_char * () const JSON_NOEXCEPT
+            return u.object;
+         }
+
+         operator const json_char * () const JSON_NOEXCEPT
          {  return (type == json_string) ? u.string.ptr : json_char_helper <>::empty;
          }
 
-         inline operator json_int_t () const JSON_NOEXCEPT
+         operator json_int_t () const JSON_NOEXCEPT
          {
             if (type == json_integer)
                return u.integer;
@@ -280,7 +301,7 @@ typedef struct json_value
             return 0;
          }
 
-         inline operator bool () const JSON_NOEXCEPT
+         operator bool () const JSON_NOEXCEPT
          {
             if (type != json_boolean)
                return false;
@@ -288,7 +309,7 @@ typedef struct json_value
             return u.boolean != 0;
          }
 
-         inline operator double () const JSON_NOEXCEPT
+         operator double () const JSON_NOEXCEPT
          {
             if (type == json_double)
                return u.dbl;
@@ -308,7 +329,7 @@ json_value * json_parse (const json_char * json,
 
 #define json_error_max 128
 JSON_EXPORT
-json_value * json_parse_ex (const json_settings * settings,
+json_value * json_parse_ex (const json_settings *,
                             const json_char * json,
                             size_t length,
                             char * error) JSON_NOEXCEPT;
@@ -321,7 +342,7 @@ void json_value_free (json_value *) JSON_NOEXCEPT;
  * use a custom mem_free.
  */
 JSON_EXPORT
-void json_value_free_ex (const json_settings * settings,
+void json_value_free_ex (const json_settings *,
                          json_value *) JSON_NOEXCEPT;
 
 

@@ -13,7 +13,7 @@ jobs:
         os:
           - ubuntu-latest
           - ubuntu-26.04-arm
-          - macos-latest
+#          - macos-latest # temporarily disabled due to lack of runners (usually times out)
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6

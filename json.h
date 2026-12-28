@@ -186,11 +186,12 @@ typedef struct json_value
 
    #ifdef __cplusplus
 
-      public:
-
+      #ifndef JSON_NO_DEPRECATED
+         /* compatiblity with v1.1.1 and older, to be removed in v2.0.0 */
          inline json_value ()
          {  memset (this, 0, sizeof (json_value));
          }
+      #endif
 
          inline const struct json_value &operator [] (int index) const
          {

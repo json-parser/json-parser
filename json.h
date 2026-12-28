@@ -62,7 +62,18 @@
 
 #ifdef __cplusplus
 
-   #include <string.h>
+   #ifndef JSON_NO_DEPRECATED
+      #include <string.h>
+   #endif
+
+   /* for the C++ operator sugar only, do not rely on */
+   template <typename T = json_char>
+   struct json_char_helper
+   {
+      static const json_char empty [1];
+   };
+   template <typename T>
+   const json_char json_char_helper <T>::empty [1] = { T() };
 
    extern "C"
    {
@@ -127,7 +138,7 @@ extern const struct json_value json_value_none;
 
 typedef struct json_object_entry
 {
-    json_char * name;
+    json_char * name; /* null terminated, embedded nulls supported */
     unsigned int name_length;
 
     struct json_value * value;
@@ -149,7 +160,7 @@ typedef struct json_value
       struct
       {
          unsigned int length;
-         json_char * ptr; /* null terminated */
+         json_char * ptr; /* null terminated, embedded nulls supported */
 
       } string;
 
@@ -226,20 +237,37 @@ typedef struct json_value
             return *u.array.values [index];
          }
 
-         inline const struct json_value &operator [] (const char * index) const JSON_NOEXCEPT
+         inline const struct json_value &operator [] (const json_char * index) const JSON_NOEXCEPT
          {
             if (type != json_object)
                return json_value_none;
 
+            unsigned int index_length = 0;
+            while (index [index_length])
+               if (++ index_length < 1)
+                  return json_value_none;
+
             for (unsigned int i = 0; i < u.object.length; ++ i)
-               if (!strcmp (u.object.values [i].name, index))
+            {
+               if (u.object.values [i].name_length != index_length)
+                  continue;
+               bool match = true;
+               for (unsigned int j = 0; j < u.object.values [i].name_length; ++ j)
+               {
+                  if (index [j] != u.object.values [i].name [j])
+                  {  match = false;
+                     break;
+                  }
+               }
+               if (match)
                   return *u.object.values [i].value;
+            }
 
             return json_value_none;
          }
 
-         inline operator const char * () const JSON_NOEXCEPT
-         {  return (type == json_string) ? u.string.ptr : "";
+         inline operator const json_char * () const JSON_NOEXCEPT
+         {  return (type == json_string) ? u.string.ptr : json_char_helper <>::empty;
          }
 
          inline operator json_int_t () const JSON_NOEXCEPT
@@ -247,7 +275,7 @@ typedef struct json_value
             if (type == json_integer)
                return u.integer;
             else if (type == json_double)
-               return static_cast<json_int_t> (u.dbl);
+               return static_cast <json_int_t> (u.dbl);
 
             return 0;
          }
@@ -265,7 +293,7 @@ typedef struct json_value
             if (type == json_double)
                return u.dbl;
             else if (type == json_integer)
-               return static_cast<double> (u.integer);
+               return static_cast <double> (u.integer);
 
             return 0;
          }

@@ -73,6 +73,10 @@ When building a static library, typical usage is to leave defined as nothing/emp
 For other compilers that target Windows, check their documentation for equivalent incantations.
 It may also be possible to use `JSON_EXPORT` to control symbol visibility on unix-like systems.
 
+### Others
+There are some other preprocessor definitions which can be overridden to help smooth over compatibility problems, but you should avoid doing so without good reason.
+Anything not documented here is subject to change or removal between minor versions.
+
 Runtime Options
 ---------------
 ```c
@@ -106,6 +110,9 @@ Check the git tags for officially released versions.
 
 * The `json_settings` structure is now passed as pointer to `const`
   ([#189](https://github.com/json-parser/json-parser/issues/189))
+
+* The C++ operator sugar is now marked `noexcept` and no longer uses `strcmp`.
+  ([#152](https://github.com/json-parser/json-parser/issues/152))
 
 * Added support for Windows DLL linkage via `JSON_EXPORT`
   ([#192](https://github.com/json-parser/json-parser/issues/192))

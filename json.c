@@ -779,10 +779,7 @@ json_value * json_parse_ex (const json_settings * settings,
                                         || b == 'e' || b == 'E' || b == '.')
                               {
                                  if ( (++ state.ptr) == end)
-                                 {
-                                    b = 0;
                                     break;
-                                 }
 
                                  b = *state.ptr;
                               }

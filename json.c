@@ -335,7 +335,7 @@ static const long
    flag_block_comment    = 1 << 14,
    flag_num_got_decimal  = 1 << 15;
 
-json_value * json_parse_ex (json_settings * settings,
+json_value * json_parse_ex (const json_settings * settings,
                             const json_char * json,
                             size_t length,
                             char * error_buf) JSON_NOEXCEPT
@@ -1133,7 +1133,7 @@ json_value * json_parse (const json_char * json, size_t length) JSON_NOEXCEPT
    return json_parse_ex (&settings, json, length, 0);
 }
 
-void json_value_free_ex (json_settings * settings, json_value * value) JSON_NOEXCEPT
+void json_value_free_ex (const json_settings * settings, json_value * value) JSON_NOEXCEPT
 {
    json_value * cur_value;
 

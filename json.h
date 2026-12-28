@@ -280,7 +280,7 @@ json_value * json_parse (const json_char * json,
 
 #define json_error_max 128
 JSON_EXPORT
-json_value * json_parse_ex (json_settings * settings,
+json_value * json_parse_ex (const json_settings * settings,
                             const json_char * json,
                             size_t length,
                             char * error) JSON_NOEXCEPT;
@@ -293,7 +293,7 @@ void json_value_free (json_value *) JSON_NOEXCEPT;
  * use a custom mem_free.
  */
 JSON_EXPORT
-void json_value_free_ex (json_settings * settings,
+void json_value_free_ex (const json_settings * settings,
                          json_value *) JSON_NOEXCEPT;
 
 

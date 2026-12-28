@@ -104,6 +104,9 @@ Check the git tags for officially released versions.
   ([#176](https://github.com/json-parser/json-parser/issues/176),
    [#188](https://github.com/json-parser/json-parser/pull/188))
 
+* The `json_settings` structure is now passed as pointer to `const`
+  ([#189](https://github.com/json-parser/json-parser/issues/189))
+
 * Added support for Windows DLL linkage via `JSON_EXPORT`
   ([#192](https://github.com/json-parser/json-parser/issues/192))
 

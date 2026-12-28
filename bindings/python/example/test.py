@@ -3,9 +3,9 @@ sys.path.append('..')
 
 import jsonparser
 
-data = open('test.json', 'rb').read()
-try:
-    output = jsonparser.decode(data)
-    print output
-except jsonparser.JSONException, e:
-    print 'Error -> %s' % e
+with open('test.json').read() as data:
+    try:
+        output = jsonparser.decode(data)
+        print(output)
+    except jsonparser.JSONException as e:
+        print(f'Error -> {e}')

@@ -11,13 +11,13 @@ failed = "\033[91mFailed\033[0m"
 
 # Strict JSON tests
 #
-for i, test in enumerate(
-        map(lambda file: open(file).read(), sorted(glob.glob('valid*.json')))):
+for i, test in enumerate(open(file).read()
+                         for file in sorted(glob.glob('valid*.json'))):
 
     try:
         jsonparser.decode(test)
     except jsonparser.JSONException as error:
-        print('valid/%d: Failed with error: %s' % (i, error))
+        print(f'valid/{i}: Failed with error: {error}')
         continue
 
     py_decoded = json.loads(test)
@@ -26,49 +26,45 @@ for i, test in enumerate(
     try:
         reencoded = jsonparser.decode(py_reencoded)
     except jsonparser.JSONException as error:
-        print('valid/%d: Failed on re-encoded version with error: %s'
-              % (i, error))
+        print(f'valid/{i}: Failed on re-encoded version with error: {error}')
         continue
 
     if reencoded != py_decoded:
-        print('valid/%d: %s:\n\n%s\n\nbecame\n\n%s\n'
-              % (i, failed, test, reencoded))
+        print(f'valid/{i}: {failed}:\n\n{test}\n\nbecame\n\n{reencoded}\n')
     else:
-        print('valid/%d: %s' % (i, passed))
+        print(f'valid/{i}: {passed}')
 
-for i, test in enumerate(map(lambda file: open(file).read(),
-                             sorted(glob.glob('invalid*.json')))):
+for i, test in enumerate(open(file).read()
+                         for file in sorted(glob.glob('invalid*.json'))):
 
     try:
         jsonparser.decode(test)
     except jsonparser.JSONException as error:
-        print('invalid/%d: %s: %s' % (i, passed, error))
+        print(f'invalid/{i}: {passed}: {error}')
         continue
 
-    print('invalid/%d: %s (parsing succeeded and shouldn\'t have)'
-          % (i, failed))
+    print(f'invalid/{i}: {failed} (parsing succeeded and shouldn\'t have)')
 
 
 # Extension tests
 #
-for i, test in enumerate(map(lambda file: open(file).read(),
-                         sorted(glob.glob('ext-valid*.json')))):
+for i, test in enumerate(open(file).read()
+                         for file in sorted(glob.glob('ext-valid*.json'))):
 
     try:
         decoded = jsonparser.decode(test)
-        print('ext-valid/%d: %s: %s' % (i, passed, json.dumps(decoded)))
+        print(f'ext-valid/{i}: {passed}: {json.dumps(decoded)}')
     except jsonparser.JSONException as error:
-        print('ext-valid/%d: Failed with error: %s' % (i, error))
+        print(f'ext-valid/{i}: Failed with error: {error}')
         continue
 
-for i, test in enumerate(map(lambda file: open(file).read(),
-                         sorted(glob.glob('ext-invalid*.json')))):
+for i, test in enumerate(open(file).read()
+                         for file in sorted(glob.glob('ext-invalid*.json'))):
 
     try:
         jsonparser.decode(test)
     except jsonparser.JSONException as error:
-        print('ext-invalid/%d: %s: %s' % (i, passed, error))
+        print(f'ext-invalid/{i}: {passed}: {error}')
         continue
 
-    print ('ext-invalid/%d: %s (parsing succeeded and shouldn\'t have)'
-           % (i, failed))
+    print (f'ext-invalid/{i}: {failed} (parsing succeeded and shouldn\'t have)')

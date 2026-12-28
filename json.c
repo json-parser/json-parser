@@ -101,12 +101,16 @@ typedef char json_size_t_static_assert[(JSON_SIZE_MAX >= UINT_MAX) ? 1 : -1]; /*
 
 typedef unsigned int json_uchar;
 
-const struct json_value json_value_none;
+const struct json_value json_value_none
+   #ifdef JSON_NO_DEPRECATED
+      = {0}
+   #endif
+   ;
 
 static unsigned char hex_value (json_char c)
 {
    if (isdigit((unsigned char)c))
-      return c - '0';
+      return (unsigned char) (c - '0');
 
    switch (c) {
       case 'a': case 'A': return 0x0A;
@@ -272,7 +276,7 @@ static int new_value (json_state * state,
 
          default:
             break;
-      };
+      }
 
       return 1;
    }
@@ -307,7 +311,7 @@ static int new_value (json_state * state,
    case ' ': /* FALLTHRU */ case '\t': /* FALLTHRU */ case '\r'
 
 #define string_add(b)  \
-   do { if (!state.first_pass) string [string_length] = b;  ++ string_length; } while (0);
+   do { if (!state.first_pass) string [string_length] = b;  ++ string_length; } while (0)
 
 #define line_and_col \
    state.cur_line, state.cur_col
@@ -485,7 +489,7 @@ json_value * json_parse_ex (json_settings * settings,
 
                   default:
                      string_add (b);
-               };
+               }
 
                continue;
             }
@@ -547,7 +551,7 @@ json_value * json_parse_ex (json_settings * settings,
 
                   default:
                      break;
-               };
+               }
             }
             else
             {
@@ -612,7 +616,7 @@ json_value * json_parse_ex (json_settings * settings,
                   default:
                      sprintf (error, "%u:%u: Unexpected `%c` in comment opening sequence", line_and_col, b);
                      goto e_failed;
-               };
+               }
             }
          }
 
@@ -632,7 +636,7 @@ json_value * json_parse_ex (json_settings * settings,
                            line_and_col, b);
 
                   goto e_failed;
-            };
+            }
          }
 
          if (flags & flag_seek_value)
@@ -807,8 +811,8 @@ json_value * json_parse_ex (json_settings * settings,
                         {  sprintf (error, "%u:%u: Unexpected `%c` when seeking value", line_and_col, b);
                            goto e_failed;
                         }
-                  };
-            };
+                  }
+            }
          }
          else
          {
@@ -851,7 +855,7 @@ json_value * json_parse_ex (json_settings * settings,
                   default:
                      sprintf (error, "%u:%u: Unexpected `%c` in object", line_and_col, b);
                      goto e_failed;
-               };
+               }
 
                break;
 
@@ -990,7 +994,7 @@ json_value * json_parse_ex (json_settings * settings,
 
             default:
                break;
-            };
+            }
          }
 
          if (flags & flag_reproc)
@@ -1036,7 +1040,7 @@ json_value * json_parse_ex (json_settings * settings,
 
                   default: /* unreachable */
                      break;
-               };
+               }
             }
 
             switch (top->parent->type)
@@ -1170,7 +1174,7 @@ void json_value_free_ex (json_settings * settings, json_value * value)
 
          default:
             break;
-      };
+      }
 
       cur_value = value;
       value = value->parent;

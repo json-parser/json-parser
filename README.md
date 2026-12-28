@@ -95,6 +95,9 @@ Check the git tags for officially released versions.
   ([#176](https://github.com/json-parser/json-parser/issues/176),
    [#188](https://github.com/json-parser/json-parser/pull/188))
 
+* Reduced compiler warnings
+  ([#173](https://github.com/json-parser/json-parser/issues/173))
+
 Changes in version 1.1.1
 ------------------------
 

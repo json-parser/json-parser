@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AutoVisualizer xmlns="http://schemas.microsoft.com/vstudio/debugger/natvis/2010">
+	<Type Name="json_string_span">
+		<DisplayString>{ptr,[length]na}</DisplayString>
+		<StringView>ptr,[length]na</StringView>
+	</Type>
+	<Type Name="json_object_entry">
+		<DisplayString>{name,[name_length]na}: {value}</DisplayString>
+		<Expand>
+			<Item Name="name">name,[name_length]na</Item>
+			<Item Name="value">value</Item>
+		</Expand>
+	</Type>
+	<Type Name="json_object_entry_span">
+		<DisplayString>{{ size={length} }}</DisplayString>
+		<Expand>
+			<CustomListItems>
+				<Variable Name="i" InitialValue="0" />
+				<Size>length</Size>
+				<Loop>
+					<Item Name="{values[i].name,[values[i].name_length]na}">values[i].value</Item>
+					<Exec>++i</Exec>
+				</Loop>
+			</CustomListItems>
+		</Expand>
+	</Type>
+	<Type Name="json_array_entry_span">
+		<DisplayString>{{ size={length} }}</DisplayString>
+		<Expand>
+			<ArrayItems>
+				<Size>length</Size>
+				<ValuePointer>values</ValuePointer>
+			</ArrayItems>
+		</Expand>
+	</Type>
+	<Type Name="json_value">
+		<DisplayString Condition="type == json_type::json_none">{type}</DisplayString>
+		<DisplayString Condition="type == json_type::json_object">{type} {u.object}</DisplayString>
+		<DisplayString Condition="type == json_type::json_array">{type} {u.array}</DisplayString>
+		<DisplayString Condition="type == json_type::json_integer">{type} {u.integer}</DisplayString>
+		<DisplayString Condition="type == json_type::json_double">{type} {u.dbl}</DisplayString>
+		<DisplayString Condition="type == json_type::json_string">{type} {u.string}</DisplayString>
+		<DisplayString Condition="type == json_type::json_boolean">{type} {u.boolean != 0}</DisplayString>
+		<DisplayString Condition="type == json_type::json_null">{type}</DisplayString>
+		<StringView Condition="type == json_type::json_string">u.string.ptr,[u.string.length]na</StringView>
+		<Expand>
+			<ExpandedItem Condition="type == json_type::json_object">u.object</ExpandedItem>
+			<ExpandedItem Condition="type == json_type::json_array">u.array</ExpandedItem>
+			<ExpandedItem Condition="type == json_type::json_string">u.string</ExpandedItem>
+		</Expand>
+	</Type>
+</AutoVisualizer>

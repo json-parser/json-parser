@@ -121,10 +121,10 @@ Check the git tags for officially released versions.
 * The `json_settings` structure is now passed as pointer to `const`
   ([#189](https://github.com/json-parser/json-parser/issues/189))
 
-* The C++ operator sugar is now marked `noexcept` and no longer uses `strcmp`.
+* The C++ operator sugar is now marked `noexcept` and no longer uses `strcmp`
   ([#152](https://github.com/json-parser/json-parser/issues/152))
 
-* Added `view_array` and `view_object` C++ helpers that automatically type-check and simplify for-loops.
+* Added `view_array` and `view_object` C++ helpers that automatically type-check and simplify for-loops
   ([#14](https://github.com/json-parser/json-parser/issues/14))
 
 * Added support for Windows DLL linkage via `JSON_EXPORT`
@@ -132,6 +132,9 @@ Check the git tags for officially released versions.
 
 * Reduced compiler warnings
   ([#173](https://github.com/json-parser/json-parser/issues/173))
+
+* Added `json-parser.natvis` for improved debugger visualizations in Visual Studio
+  ([#190](https://github.com/json-parser/json-parser/issues/190))
 
 Changes in version 1.1.1
 ------------------------

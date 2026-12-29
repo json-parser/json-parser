@@ -71,23 +71,23 @@ jobs:
       - run: clang   -std=c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -I. json.c examples/test_json.c -lm -o json-clang-example0
 
       - if: (!contains(matrix.os, 'mac'))
-        run:              c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -I. json.c tests/test.c -lm    -O0          -o json-gcc-test-O0
-      - run: clang   -std=c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -I. json.c tests/test.c -lm    -O0          -o json-clang-test-O0
+        run:              c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -DJSON_LINTING=1 -I. json.c tests/test.c -lm    -O0          -o json-gcc-test-O0
+      - run: clang   -std=c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -DJSON_LINTING=1 -I. json.c tests/test.c -lm    -O0          -o json-clang-test-O0
       - if: (!contains(matrix.os, 'mac'))
-        run:              c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -I. json.c tests/test.c -lm    -O1 -DNDEBUG -o json-gcc-test-O1
-      - run: clang   -std=c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -I. json.c tests/test.c -lm    -O1 -DNDEBUG -o json-clang-test-O1
+        run:              c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -DJSON_LINTING=1 -I. json.c tests/test.c -lm    -O1 -DNDEBUG -o json-gcc-test-O1
+      - run: clang   -std=c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -DJSON_LINTING=1 -I. json.c tests/test.c -lm    -O1 -DNDEBUG -o json-clang-test-O1
       - if: (!contains(matrix.os, 'mac'))
-        run:              c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -I. json.c tests/test.c -lm    -O2 -DNDEBUG -o json-gcc-test-O2
-      - run: clang   -std=c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -I. json.c tests/test.c -lm    -O2 -DNDEBUG -o json-clang-test-O2
+        run:              c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -DJSON_LINTING=1 -I. json.c tests/test.c -lm    -O2 -DNDEBUG -o json-gcc-test-O2
+      - run: clang   -std=c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -DJSON_LINTING=1 -I. json.c tests/test.c -lm    -O2 -DNDEBUG -o json-clang-test-O2
       - if: (!contains(matrix.os, 'mac'))
-        run:              c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -I. json.c tests/test.c -lm    -O3 -DNDEBUG -o json-gcc-test-O3
-      - run: clang   -std=c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -I. json.c tests/test.c -lm    -O3 -DNDEBUG -o json-clang-test-O3
+        run:              c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -DJSON_LINTING=1 -I. json.c tests/test.c -lm    -O3 -DNDEBUG -o json-gcc-test-O3
+      - run: clang   -std=c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -DJSON_LINTING=1 -I. json.c tests/test.c -lm    -O3 -DNDEBUG -o json-clang-test-O3
       - if: (!contains(matrix.os, 'mac'))
-        run:              c89 -ansi                                                     -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -I. json.c tests/test.c -lm -g -O0 -fno-omit-frame-pointer -fsanitize=address   -o json-gcc-test-sanitize-address
-      - run: clang   -std=c89 -ansi                                                     -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -I. json.c tests/test.c -lm -g -O0 -fno-omit-frame-pointer -fsanitize=address   -o json-clang-test-sanitize-address
+        run:              c89 -ansi                                                     -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -DJSON_LINTING=1 -I. json.c tests/test.c -lm -g -O0 -fno-omit-frame-pointer -fsanitize=address   -o json-gcc-test-sanitize-address
+      - run: clang   -std=c89 -ansi                                                     -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -DJSON_LINTING=1 -I. json.c tests/test.c -lm -g -O0 -fno-omit-frame-pointer -fsanitize=address   -o json-clang-test-sanitize-address
       - if: (!contains(matrix.os, 'mac'))
-        run:              c89 -ansi                                                     -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -I. json.c tests/test.c -lm -g -O0 -fno-omit-frame-pointer -fsanitize=undefined -o json-gcc-test-sanitize-undefined
-      - run: clang   -std=c89 -ansi                                                     -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -I. json.c tests/test.c -lm -g -O0 -fno-omit-frame-pointer -fsanitize=undefined -o json-clang-test-sanitize-undefined
+        run:              c89 -ansi                                                     -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -DJSON_LINTING=1 -I. json.c tests/test.c -lm -g -O0 -fno-omit-frame-pointer -fsanitize=undefined -o json-gcc-test-sanitize-undefined
+      - run: clang   -std=c89 -ansi                                                     -D_ANSI_SOURCE -DJSON_TRACK_SOURCE -DJSON_LINTING=1 -I. json.c tests/test.c -lm -g -O0 -fno-omit-frame-pointer -fsanitize=undefined -o json-clang-test-sanitize-undefined
       - if: (!contains(matrix.os, 'mac'))
         run:              c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE                     -I.        tests/overflow.c -lm -o json-gcc-overflow
       - run: clang   -std=c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE                     -I.        tests/overflow.c -lm -o json-clang-overflow
@@ -159,8 +159,8 @@ jobs:
 
       - name: Build DLL and test that uses it
         run: |
-          cl          /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8                                      /DJSON_TRACK_SOURCE /LD     json.c /Fetests\                                        /D "JSON_EXPORT=__declspec(dllexport)"
-          cl          /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8                                      /DJSON_TRACK_SOURCE /I . /MT tests\test.c tests\json.lib /Fetests\json-test-dll.exe /D "JSON_EXPORT=__declspec(dllimport)"
+          cl          /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8                                      /DJSON_TRACK_SOURCE /DJSON_LINTING=1 /LD     json.c /Fetests\                                        /D "JSON_EXPORT=__declspec(dllexport)"
+          cl          /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8                                      /DJSON_TRACK_SOURCE /DJSON_LINTING=1 /I . /MT tests\test.c tests\json.lib /Fetests\json-test-dll.exe /D "JSON_EXPORT=__declspec(dllimport)"
 
       - name: Build ARM64X DLL
         if: matrix.targarch == 'arm64'
@@ -170,10 +170,10 @@ jobs:
           link /DLL /MACHINE:ARM64X json-arm64ec.obj json-arm64.obj /out:json-arm64x.dll
 
       - if: matrix.targarch == 'arm64'
-        run:       cl /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8 /std:c++latest /Zc:__cplusplus /Wall /DJSON_TRACK_SOURCE /I . /MT /Tp json.c /Tp tests\test.c     /Fetests\json-test-arm64ec.exe /arm64EC
-      - run:       cl /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8 /std:c++latest /Zc:__cplusplus /Wall /DJSON_TRACK_SOURCE /I . /MT /Tp json.c /Tp tests\test.c     /Fetests\json-test.exe
-      - run:       cl /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8 /std:c++latest /Zc:__cplusplus /Wall /DJSON_TRACK_SOURCE /I . /MT /Tp json.c /Tp tests\test.c     /Fetests\json-test-asan.exe /fsanitize=address
-      - run: clang-cl /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8 /std:c++latest /Zc:__cplusplus /Wall /DJSON_TRACK_SOURCE /I . /MT /Tp json.c /Tp tests\test.c     /Fetests\json-test-clangcl.exe
+        run:       cl /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8 /std:c++latest /Zc:__cplusplus /Wall /DJSON_TRACK_SOURCE /DJSON_LINTING=1 /I . /MT /Tp json.c /Tp tests\test.c     /Fetests\json-test-arm64ec.exe /arm64EC
+      - run:       cl /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8 /std:c++latest /Zc:__cplusplus /Wall /DJSON_TRACK_SOURCE /DJSON_LINTING=1 /I . /MT /Tp json.c /Tp tests\test.c     /Fetests\json-test.exe
+      - run:       cl /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8 /std:c++latest /Zc:__cplusplus /Wall /DJSON_TRACK_SOURCE /DJSON_LINTING=1 /I . /MT /Tp json.c /Tp tests\test.c     /Fetests\json-test-asan.exe /fsanitize=address
+      - run: clang-cl /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8 /std:c++latest /Zc:__cplusplus /Wall /DJSON_TRACK_SOURCE /DJSON_LINTING=1 /I . /MT /Tp json.c /Tp tests\test.c     /Fetests\json-test-clangcl.exe
         if: matrix.hostarch == matrix.targarch && matrix.hostarch != 'x64' && matrix.hostarch != 'x86'
       - run:       cl /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8 /std:c++latest /Zc:__cplusplus /Wall /DJSON_TRACK_SOURCE /I . /MT            /Tp tests\overflow.c /Fetests\json-overflow.exe
       - run:       cl /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8 /std:c++latest /Zc:__cplusplus /Wall /DJSON_TRACK_SOURCE /I . /MT            /Tp tests\overflow.c /Fetests\json-overflow-asan.exe /fsanitize=address

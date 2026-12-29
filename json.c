@@ -548,7 +548,14 @@ json_value * json_parse_ex (json_settings * settings,
                case ']':
 
                   if (top && top->type == json_array)
+                  {
+                     if (! (flags & flag_need_comma) && top->u.array.length)
+                     {  sprintf (error, "%u:%u: Trailing comma", line_and_col);
+                        goto e_failed;
+                     }
+
                      flags = (flags & ~ (flag_need_comma | flag_seek_value)) | flag_next;
+                  }
                   else
                   {  sprintf (error, "%u:%u: Unexpected `]`", line_and_col);
                      goto e_failed;
@@ -739,6 +746,11 @@ json_value * json_parse_ex (json_settings * settings,
                      break;
 
                   case '}':
+
+                     if (! (flags & flag_need_comma) && top->u.object.length)
+                     {  sprintf (error, "%u:%u: Trailing comma", line_and_col);
+                        goto e_failed;
+                     }
 
                      flags = (flags & ~ flag_need_comma) | flag_next;
                      break;

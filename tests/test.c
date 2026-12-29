@@ -375,7 +375,7 @@ int main(void)
    JSON_COMPARE_STRING(0, "\\ud841\\udf31", "𠜱");
 
    if(0 != json_verify(      "valid-%04u.json", 16, 0, 0)){ exit_code = EXIT_FAILURE; }
-   if(0 != json_verify(    "invalid-%04u.json", 11, 0, 1)){ exit_code = EXIT_FAILURE; }
+   if(0 != json_verify(    "invalid-%04u.json", 13, 0, 1)){ exit_code = EXIT_FAILURE; }
    if(0 != json_verify(  "ext-valid-%04u.json",  3, 1, 0)){ exit_code = EXIT_FAILURE; }
    if(0 != json_verify("ext-invalid-%04u.json",  2, 1, 1)){ exit_code = EXIT_FAILURE; }
 

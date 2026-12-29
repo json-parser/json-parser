@@ -87,12 +87,27 @@ It may also be possible to use `JSON_EXPORT` to control symbol visibility on uni
 There are some other preprocessor definitions which can be overridden to help smooth over compatibility problems, but you should avoid doing so without good reason.
 Anything not documented here is subject to change or removal between minor versions.
 
+### `JSON_LINTING`
+Loads code branches used for strict ECMA-404 JSON parsing.
+
+Setting JSON_LINTING to 1 additionally requires the use of the runtime option (json_enable_linting) to perform linting.
+Setting JSON_LINTING to 2 performs linting without requiring the runtime option.
+
+Example usage:
+* `-DJSON_LINTING=1`
+* `-DJSON_LINTING=2`
+
+
 Runtime Options
 ---------------
 ```c
 settings |= json_enable_comments;
 ```
 Enables C-style `// line` and `/* block */` comments.
+```c
+settings |= json_enable_linting;
+```
+Enables strict ECMA-404 JSON parsing
 ```c
 size_t value_extra
 ```

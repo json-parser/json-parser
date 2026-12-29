@@ -225,7 +225,7 @@ static void arena_free(void * ptr, void * user_data) JSON_NOEXCEPT
 }
 static char large_arena[1024UL*1024UL];
 
-static int json_verify(const char * filename_format, unsigned highest_file_num, int extensions, int expect_failure) JSON_NOEXCEPT
+static int json_verify(const char * filename_format, unsigned highest_file_num, int extensions, int linting, int expect_failure) JSON_NOEXCEPT
 {
    int result = 0;
    unsigned test_num;
@@ -241,6 +241,10 @@ static int json_verify(const char * filename_format, unsigned highest_file_num, 
    if(extensions == 1)
    {
       settings.settings = json_enable_comments;
+   }
+   if(linting == 1)
+   {
+      settings.settings |= json_enable_linting;
    }
 
    for(test_num = 0; ; ++test_num)
@@ -374,10 +378,33 @@ int main(void)
    JSON_COMPARE_STRING(0, "abc \\u0000 123", "abc \0 123");
    JSON_COMPARE_STRING(0, "\\ud841\\udf31", "𠜱");
 
-   if(0 != json_verify(      "valid-%04u.json", 16, 0, 0)){ exit_code = EXIT_FAILURE; }
-   if(0 != json_verify(    "invalid-%04u.json", 11, 0, 1)){ exit_code = EXIT_FAILURE; }
-   if(0 != json_verify(  "ext-valid-%04u.json",  3, 1, 0)){ exit_code = EXIT_FAILURE; }
-   if(0 != json_verify("ext-invalid-%04u.json",  2, 1, 1)){ exit_code = EXIT_FAILURE; }
+   /* comments off, linting off */
+   if(0 != json_verify(      "valid-%04u.json", 16, 0, 0, 0)){ exit_code = EXIT_FAILURE; }
+   if(0 != json_verify(    "invalid-%04u.json", 11, 0, 0, 1)){ exit_code = EXIT_FAILURE; }
+   if(0 != json_verify(  "ext-valid-%04u.json",  3, 0, 0, 1)){ exit_code = EXIT_FAILURE; }
+   if(0 != json_verify("ext-invalid-%04u.json",  2, 0, 0, 1)){ exit_code = EXIT_FAILURE; }
+   if(0 != json_verify(     "trail-%04u.json",  1, 0, 0, 0)){ exit_code = EXIT_FAILURE; }
+
+   /* comments off, linting on */
+   if(0 != json_verify(      "valid-%04u.json", 16, 0, 1, 0)){ exit_code = EXIT_FAILURE; }
+   if(0 != json_verify(    "invalid-%04u.json", 11, 0, 1, 1)){ exit_code = EXIT_FAILURE; }
+   if(0 != json_verify(  "ext-valid-%04u.json",  3, 0, 1, 1)){ exit_code = EXIT_FAILURE; }
+   if(0 != json_verify("ext-invalid-%04u.json",  2, 0, 1, 1)){ exit_code = EXIT_FAILURE; }
+   if(0 != json_verify(     "trail-%04u.json",  1, 0, 1, 1)){ exit_code = EXIT_FAILURE; }
+
+   /* comments on, linting off */
+   if(0 != json_verify(      "valid-%04u.json", 16, 1, 0, 0)){ exit_code = EXIT_FAILURE; }
+   if(0 != json_verify(    "invalid-%04u.json", 11, 1, 0, 1)){ exit_code = EXIT_FAILURE; }
+   if(0 != json_verify(  "ext-valid-%04u.json",  3, 1, 0, 0)){ exit_code = EXIT_FAILURE; }
+   if(0 != json_verify("ext-invalid-%04u.json",  2, 1, 0, 1)){ exit_code = EXIT_FAILURE; }
+   if(0 != json_verify(     "trail-%04u.json",  1, 1, 0, 0)){ exit_code = EXIT_FAILURE; }
+
+   /* comments on, linting on */
+   if(0 != json_verify(      "valid-%04u.json", 16, 1, 1, 0)){ exit_code = EXIT_FAILURE; }
+   if(0 != json_verify(    "invalid-%04u.json", 11, 1, 1, 1)){ exit_code = EXIT_FAILURE; }
+   if(0 != json_verify(  "ext-valid-%04u.json",  3, 1, 1, 0)){ exit_code = EXIT_FAILURE; }
+   if(0 != json_verify("ext-invalid-%04u.json",  2, 1, 1, 1)){ exit_code = EXIT_FAILURE; }
+   if(0 != json_verify(     "trail-%04u.json",  1, 1, 1, 1)){ exit_code = EXIT_FAILURE; }
 
    return exit_code;
 }

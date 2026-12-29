@@ -159,7 +159,7 @@ jobs:
 
       - name: Build DLL and test that uses it
         run: |
-          cl          /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8                                      /DJSON_TRACK_SOURCE /LD     json.c /Fetests\                                        /D "JSON_EXPORT=__declspec(dllexport)"
+          cl          /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8                                      /DJSON_TRACK_SOURCE /DJSON_LINTING=1 /LD     json.c /Fetests\                                        /D "JSON_EXPORT=__declspec(dllexport)"
           cl          /permissive- /Zc:preprocessor /Zc:throwingNew /volatile:iso /utf-8                                      /DJSON_TRACK_SOURCE /DJSON_LINTING=1 /I . /MT tests\test.c tests\json.lib /Fetests\json-test-dll.exe /D "JSON_EXPORT=__declspec(dllimport)"
 
       - name: Build ARM64X DLL

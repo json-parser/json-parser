@@ -71,7 +71,7 @@ Example usage:
 * `-Djson_int_t=__int128`
 
 ### `JSON_NO_DEPRECATED`
-Removes old stuff that only exists for compatiblity with code written for older versions.
+Define `JSON_NO_DEPRECATED` to omit compatibility features for older code. For example, the aliases `_json_value` and `_json_object_entry` will no longer be defined. Use `json_value` and `json_object_entry` instead.
 Everything guarded by this will be fully removed in v2.0.0.
 
 ### `JSON_EXPORT`

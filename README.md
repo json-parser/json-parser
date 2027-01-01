@@ -71,8 +71,15 @@ Example usage:
 * `-Djson_int_t=__int128`
 
 ### `JSON_NO_DEPRECATED`
-Removes old stuff that only exists for compatiblity with code written for older versions.
-Everything guarded by this will be fully removed in v2.0.0.
+Removes old stuff that only exists for source-level compatiblity with code written for older versions.
+ABI compatibility is maintained either way.
+Everything guarded by this will be fully removed in v2.0.0, when the ABI will change as well.
+
+* `_JSON_H` include guard: if necessary, use `JSON_PARSER_JSON_H` instead, but ideally do not rely on the include guard name.
+* `_json_value` struct name: use `json_value` struct name or typedef instead, check for and update any forward declarations you made.
+* `_json_object_entry` struct name: use `json_object_entry` struct name or typedef instead, check for and update any forward declarations you made.
+* `json_value::json_value()` inline constructor in C++ mode: use [zero initialization](https://en.cppreference.com/cpp/language/zero_initialization) instead, e.g. `json_value val = {};`
+* The `mem_alloc` and `mem_free` callbacks in `json_settings` are marked `noexcept` in C++ mode when `JSON_NO_DEPRECATED` is defined: add `noexcept` specifiers to your C++ callback implementations. (Not relevant to C++ standards prior to C++11, but throwing exceptions from C callbacks has never been supported.)
 
 ### `JSON_EXPORT`
 Used for DLL linkage on Windows and similar systems, defaults to nothing/empty.
@@ -114,15 +121,23 @@ Changes in version 1.2.0
 This version is in development and not yet released.
 Check the git tags for officially released versions.
 
-* Renamed some identifiers and macros to silence `-Wreserved-identifier` when `JSON_NO_DEPRECATED` is defined
+* Renamed some identifiers and macros to silence `-Wreserved-identifier`, old names are still provided unless `JSON_NO_DEPRECATED` is defined
   ([#176](https://github.com/json-parser/json-parser/issues/176),
    [#188](https://github.com/json-parser/json-parser/pull/188))
+  * `_JSON_H` include guard renamed to `JSON_PARSER_JSON_H` (avoid relying on this name)
+  * `_json_value` struct renamed to `json_value` (now same as the typedef)
+  * `_json_object_entry` struct renamed to `json_object_entry` (now same as the typedef)
+
+* The `json_value::json_value()` inline constructor in C++ mode is now removed when `JSON_NO_DEPRECATED` is defined
+  ([#191](https://github.com/json-parser/json-parser/issues/191))
+  * Use [zero initialization](https://en.cppreference.com/cpp/language/zero_initialization) instead, e.g. `json_value val = {};`
 
 * The `json_settings` structure is now passed as pointer to `const`
   ([#189](https://github.com/json-parser/json-parser/issues/189))
 
 * The C++ operator sugar is now marked `noexcept` and no longer uses `strcmp`
   ([#152](https://github.com/json-parser/json-parser/issues/152))
+  * The `mem_alloc` and `mem_free` callbacks in `json_settings` are only marked `noexcept` when `JSON_NO_DEPRECATED` is defined.
 
 * Added `view_array` and `view_object` C++ helpers that automatically type-check and simplify for-loops
   ([#14](https://github.com/json-parser/json-parser/issues/14))
